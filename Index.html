@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CricScorer - Made by Sajan Dhungel</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#1f1f2e,#3a0ca3);
+    color:white;
+    text-align:center;
+}
+h1{
+    background:black;
+    padding:15px;
+    margin:0;
+    color:#00f5ff;
+}
+.scoreboard{
+    margin:20px auto;
+    width:90%;
+    max-width:600px;
+    background:linear-gradient(45deg,#7209b7,#4361ee);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 20px black;
+}
+.score{
+    font-size:40px;
+    font-weight:bold;
+}
+.overs{
+    font-size:18px;
+}
+.players{
+    display:flex;
+    justify-content:space-around;
+    margin-top:15px;
+}
+button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.run-btn{background:#00ff88;color:black;}
+.extra-btn{background:#ffbe0b;color:black;}
+.wicket-btn{background:red;color:white;}
+.control{
+    margin-top:20px;
+}
+footer{
+    margin-top:20px;
+    font-size:14px;
+    color:#00ffea;
+}
+</style>
+</head>
+<body>
+
+<h1>CricScorer Scoreboard</h1>
+
+<div class="scoreboard">
+    <div class="score" id="score">0 - 0</div>
+    <div class="overs" id="overs">0.0 Overs</div>
+
+    <div class="players">
+        <div>
+            <div id="bat1">Batsman 1: 0</div>
+        </div>
+        <div>
+            <div id="bat2">Batsman 2: 0</div>
+        </div>
+    </div>
+
+    <div class="control">
+        <h3>Runs</h3>
+        <button class="run-btn" onclick="addRun(0)">0</button>
+        <button class="run-btn" onclick="addRun(1)">1</button>
+        <button class="run-btn" onclick="addRun(2)">2</button>
+        <button class="run-btn" onclick="addRun(3)">3</button>
+        <button class="run-btn" onclick="addRun(4)">4</button>
+        <button class="run-btn" onclick="addRun(6)">6</button>
+    </div>
+
+    <div class="control">
+        <h3>Extras</h3>
+        <button class="extra-btn" onclick="wide()">Wide</button>
+        <button class="extra-btn" onclick="noBall()">No Ball</button>
+    </div>
+
+    <div class="control">
+        <h3>Wicket</h3>
+        <button class="wicket-btn" onclick="wicket()">Wicket</button>
+        <button onclick="undo()">Undo</button>
+        <button onclick="swap()">Swap Batsman</button>
+    </div>
+
+</div>
+
+<footer>
+Made by Sajan Dhungel
+</footer>
+
+<script>
+let totalRuns = 0;
+let wickets = 0;
+let balls = 0;
+let bat1 = 0;
+let bat2 = 0;
+let striker = 1;
+let history = [];
+
+function update(){
+    document.getElementById("score").innerText = totalRuns + " - " + wickets;
+    document.getElementById("overs").innerText = Math.floor(balls/6) + "." + (balls%6) + " Overs";
+    document.getElementById("bat1").innerText = "Batsman 1: " + bat1;
+    document.getElementById("bat2").innerText = "Batsman 2: " + bat2;
+}
+
+function addRun(run){
+    history.push({totalRuns, wickets, balls, bat1, bat2, striker});
+    totalRuns += run;
+    if(striker==1) bat1 += run;
+    else bat2 += run;
+    balls++;
+    if(run%2==1) swap();
+    update();
+}
+
+function wide(){
+    history.push({totalRuns, wickets, balls, bat1, bat2, striker});
+    totalRuns += 1;
+    update();
+}
+
+function noBall(){
+    history.push({totalRuns, wickets, balls, bat1, bat2, striker});
+    totalRuns += 1;
+    update();
+}
+
+function wicket(){
+    history.push({totalRuns, wickets, balls, bat1, bat2, striker});
+    wickets++;
+    balls++;
+    update();
+}
+
+function swap(){
+    striker = striker==1?2:1;
+}
+
+function undo(){
+    if(history.length>0){
+        let prev = history.pop();
+        totalRuns = prev.totalRuns;
+        wickets = prev.wickets;
+        balls = prev.balls;
+        bat1 = prev.bat1;
+        bat2 = prev.bat2;
+        striker = prev.striker;
+        update();
+    }
+}
+
+update();
+</script>
+
+</body>
+</html>
